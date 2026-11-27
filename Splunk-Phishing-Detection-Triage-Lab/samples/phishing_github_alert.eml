@@ -1,0 +1,57 @@
+Delivered-To: aryanpandita2015@gmail.com
+Received: by 2002:a05:622a:2995:b0:53d:3d89:85ef with SMTP id hd21csp7946171qtb;
+        Fri, 27 Nov 2026 03:59:58 -0800 (PST)
+Return-Path: <security@githb-support.com>
+Received: from mail-relay.githb-support.com (mail-relay.githb-support.com [185.220.101.5])
+        by mx.google.com with ESMTPS id af79cd13be357-949bb21c318sor3288540585a.4.2026.11.27.03.59.58
+        for <aryanpandita2015@gmail.com>;
+        Fri, 27 Nov 2026 03:59:58 -0800 (PST)
+Received-SPF: fail (google.com: domain of security@github.com does not designate 185.220.101.5 as permitted sender) client-ip=185.220.101.5;
+Authentication-Results: mx.google.com;
+       dkim=fail header.i=@github.com header.s=20260707 header.b=UC3gkTSA;
+       spf=fail (google.com: domain of security@github.com does not designate 185.220.101.5 as permitted sender) smtp.mailfrom=security@githb-support.com;
+       dmarc=fail (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+MIME-Version: 1.0
+From: "GitHub Security" <security@githb-support.com>
+Reply-To: <security-verify@githb-support.com>
+Date: Fri, 27 Nov 2026 17:29:45 +0530
+Message-ID: <CAGQfKGhLUhXxcMbV4wr+NjhjYEDxdKMYa29te6sjhFOONtmhAA@githb-support.com>
+Subject: Urgent: Unusual sign-in activity detected on your account
+To: Aryan Pandita <aryanpandita2015@gmail.com>
+Content-Type: multipart/alternative; boundary="0000000000008d2900066140cccb"
+
+--0000000000008d2900066140cccb
+Content-Type: text/plain; charset="UTF-8"
+
+Dear @aryan20151,
+
+We detected an unrecognized sign-in attempt to your GitHub account from a
+new device (Location: Moscow, Russia | IP: 185.220.101.5).
+
+To protect your repositories and prevent temporary account suspension,
+please verify your identity within the next 2 hours:
+
+Verify Your Account Now:
+http://githb-support.com/security/verify-session?id=89412
+
+If you do not complete verification within 2 hours, access to your
+repositories and SSH keys will be restricted automatically.
+
+Thanks,
+The GitHub Security Team
+
+--0000000000008d2900066140cccb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><br>Dear @aryan20151,<br><br>We detected an unrecogniz=
+ed sign-in attempt to your GitHub account from a new device (Location: Mosc=
+ow, Russia | IP: 185.220.101.5).<br><br>To protect your repositories and pr=
+event temporary account suspension, please verify your identity within the =
+next 2 hours:<br><br>Verify Your Account Now: <a href=3D"http://githb-suppo=
+rt.com/security/verify-session?id=3D89412">http://githb-support.com/securit=
+y/verify-session?id=3D89412</a><br><br>If you do not complete verification =
+within 2 hours, access to your repositories and SSH keys will be restricted=
+ automatically.<br><br>Thanks,<br>The GitHub Security Team</div>
+
+--0000000000008d2900066140cccb--

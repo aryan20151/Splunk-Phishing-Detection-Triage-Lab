@@ -1,0 +1,17 @@
+``` Detection Rule: Phishing Email Analysis & Risk Scoring ```
+``` MITRE ATT&CK: T1566.002 - Spearphishing Link ```
+``` Sourcetype: email_phishing | Threshold: Risk_Score >= 50 ```
+
+index=main sourcetype="email_phishing"
+| rex field=_raw "From:\s*(?<Sender>[^\r\n]+)"
+| rex field=_raw "Subject:\s*(?<Subject>[^\r\n]+)"
+| rex field=_raw "(?<Malicious_URL>http://[^\s\"<]+)"
+| rex field=_raw "client-ip=(?<Source_IP>[0-9\.]+)"
+| eval Auth_Status=if(match(_raw, "(?i)(spf=fail|dkim=fail|dmarc=fail)"), "FAIL", "PASS")
+| eval Risk_Score=0
+| eval Risk_Score=if(Auth_Status=="FAIL", Risk_Score+40, Risk_Score)
+| eval Risk_Score=if(match(Sender, "(?i)githb-support"), Risk_Score+30, Risk_Score)
+| eval Risk_Score=if(match(Subject, "(?i)(urgent|unusual|suspend|verify)"), Risk_Score+20, Risk_Score)
+| eval Risk_Score=if(isnotnull(Malicious_URL), Risk_Score+10, Risk_Score)
+| where Risk_Score >= 50
+| table _time, Sender, Source_IP, Subject, Auth_Status, Malicious_URL, Risk_Score
